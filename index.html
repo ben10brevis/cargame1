@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NAVVORA DRIVE | Own the Road. Rule the Drive.</title>
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="overlay">
+            <div class="loader-content">
+                <h1 class="logo">NAVVORA<span>DRIVE</span></h1>
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <p id="loading-text">Initializing engine...</p>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="overlay hidden">
+            <div class="menu-content">
+                <h1 class="logo">NAVVORA<span>DRIVE</span></h1>
+                <nav>
+                    <button id="btn-play" class="menu-btn primary">PLAY</button>
+                    <button id="btn-garage" class="menu-btn">GARAGE</button>
+                    <button id="btn-settings" class="menu-btn">SETTINGS</button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Game HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div id="minimap-container"></div>
+                <div id="race-info"></div>
+            </div>
+            <div class="hud-bottom">
+                <div id="speedometer">
+                    <span id="speed-value">0</span>
+                    <span class="unit">KM/H</span>
+                </div>
+                <div id="gear-indicator">1</div>
+                <div id="nitro-bar-container">
+                    <div id="nitro-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div id="game-container"></div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
