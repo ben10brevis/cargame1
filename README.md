@@ -1,22 +1,22 @@
-# Night Run: Open World
+# Night Run: Tamil Nadu
 
-A standalone replacement for the earlier Night Run prototype. Extract into a new folder. Start the local server from that folder:
-
-```
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-Open `http://localhost:8000` in a browser with WebGL 2 support. The app imports Three.js from jsDelivr, so it needs internet access unless you vendor the library locally. No npm step is required.
+Standalone version; extract in a new directory. Run `python -m http.server 8000 --bind 127.0.0.1` there and open `http://localhost:8000`. WebGL 2 and an internet connection to jsDelivr are required (Three.js is imported from the CDN). No asset pack is required.
 
 ## Drive
 
-- WASD or arrows: throttle, steering, and brake/reverse. Hold brake after stopping to reverse.
-- Space: handbrake. C: cycle chase, elevated, and hood cameras. R: reset. Esc: pause/resume.
-- On-screen controls are available on touch devices. Click Sound off to enable synthesized engine audio.
-- The spawn point is downtown. The airport is to the east (right on the minimap); the forest reserve is to the north (top). The airport is a fictional free-drive area.
+WASD/arrows, Space handbrake, C camera, R reset, Escape menu. The car starts on the left side of a northbound city street. The north road from the central junction leads to the forest; the airport is east of the city near the airport sign. Touch controls are provided. This is a fictional map, not a street-for-street copy of Coimbatore.
 
-## Assets and limits
+## Cars
 
-`assets.js` generates cars, parked aircraft, procedural textures, and engine audio. `game.js` builds the map, facades and window strips, forest, roads, terminal, hangars, control tower, signs, and runway. The ZIP contains the source for these assets rather than heavyweight binary models. The release does not contain a 500 MB pack or retain the earlier prototype's texture-pack checkbox. It is a stylized driving sandbox, not a photorealistic simulator. Civilian vehicles follow fixed loops and slow for nearby vehicles; it does not implement traffic lights, intersection priority, pedestrians, or aircraft movement.
+The bundled car is an original, Aventador-inspired procedural model, not official Lamborghini geometry. All four tires spin, front wheels steer at different angles based on turn radius, and the body pitches, rolls, and responds to speed bumps. The physics are tuned for a game, not for engineering simulation. Traffic follows fixed loops and has simple proximity braking, not full intersection rules.
 
-To add a premium pack later, replace the generated meshes with licensed GLB models, add material textures and recorded audio, and load districts or vehicle sets on demand rather than forcing a 500 MB startup download.
+To use your own licensed model, click **Import Aventador GLB** on the menu. Prepare a self-contained uncompressed GLB (embedded textures), with +Y up, front along −Z, and left along −X. The car body and the wheels must be separate; keep each tire and rim under one node, named exactly `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, and `Wheel_RR`. The game sets pivots from wheel geometry bounds and scales the model to a nominal length of 4.62 scene meters. Keep brake calipers out of the spinning parts. Do not export a merged wheel/body mesh, Draco or meshopt-compressed geometry, or KTX2 textures; this loader does not configure those decoders. The local GLB is not uploaded or persisted. If import fails, the existing car is retained. Third-party Lamborghini files are not included.
+
+## Files
+
+- `index.html` and `style.css`: HUD, menu, minimap, keyboard and touch UI.
+- `car.js`: original car mesh, wheel animation, and GLB rigging.
+- `scene.js`: roads, procedural textures, Tamil/English signs, shops, traffic props, trees and airport scenery.
+- `game.js`: driving, traffic, camera, collisions and renderer.
+
+No commercial textures or model downloads are bundled. The visual style is a lightweight browser simulation, not a photorealistic asset pack.
